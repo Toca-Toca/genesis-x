@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv/
+data/*.json
+data/*.jsonl
+data/*.tmp
+data/place-loop-*/
+data/challenge-loop-*/
+# Local experiment data stays on this machine only.
+data/

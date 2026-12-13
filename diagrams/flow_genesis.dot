@@ -1,0 +1,56 @@
+digraph genesis_flow {
+	bgcolor=white dpi=160 fontname=Arial fontsize=16 label="WORKFLOW FLOWCHART - GENESIS SANDBOX SYSTEM
+ " labelloc=t nodesep=0.5 pad=0.5 rankdir=TB ranksep=0.6 splines=polyline
+	node [fontname=Arial fontsize=10 margin="0.16,0.10"]
+	edge [arrowsize=0.75 color="#526579" fontname=Arial fontsize=9]
+	start [label="Start: a phenomenon idea" color="#64748B" fillcolor="#E2E8F0" shape=oval style=filled]
+	script [label="Write a script in examples/
+(challenge or place)" color="#6e8fb7" fillcolor="#eaf1fb" shape=box style="rounded,filled"]
+	check [label="Validate & register
+(--check-challenge / --check-place)" color="#6e8fb7" fillcolor="#eaf1fb" shape=box style="rounded,filled"]
+	valid [label="Valid?" color="#C59B27" fillcolor="#FFF8E7" height=1.1 shape=diamond style=filled]
+	fix [label="Fix the script" color="#C0564F" fillcolor="#FDECEA" shape=box style="rounded,filled"]
+	pick [label="Choose a path" color="#C59B27" fillcolor="#FFF8E7" height=1.2 shape=diamond style=filled]
+	ec [label="EC lab / dashboard
+(isolated, fresh organism)" color="#805AD5" fillcolor="#F0EAFB" shape=box style="rounded,filled"]
+	shock [label="Disturb: strike / bolt /
+fly / dunk; set tempo" color="#805AD5" fillcolor="#F0EAFB" shape=box style="rounded,filled"]
+	watch [label="Watch impacts, welfare &
+the realtime ECG trace" color="#805AD5" fillcolor="#F0EAFB" shape=box style="rounded,filled"]
+	train [label="Training: --train-until-benchmark
+(5 lava scenarios, etc.)" color="#2F855A" fillcolor="#E6F4EA" shape=box style="rounded,filled"]
+	memwrite [label="Model memory WRITTEN
+(adaptive-model-memory.json)" color="#2F855A" fillcolor="#E6F4EA" shape=box style="rounded,filled"]
+	exam [label="Frozen exam: held-out
+scenarios, 9 cases" color="#2F855A" fillcolor="#E6F4EA" shape=box style="rounded,filled"]
+	pass [label="Pass?" color="#C59B27" fillcolor="#FFF8E7" height=1.1 shape=diamond style=filled]
+	ecload [label="EC with --ec-load-model
+(memory READ ONLY)" color="#B7791F" fillcolor="#FEF3C7" shape=box style="rounded,filled"]
+	compare [label="Compare resilience:
+fresh vs trained" color="#B7791F" fillcolor="#FEF3C7" shape=box style="rounded,filled"]
+	place [label="Place experiment: --place-run
+(impulses, floods, recovery)" color="#4A7FB5" fillcolor="#EAF2FB" shape=box style="rounded,filled"]
+	done [label="New knowledge about adaptation" color="#64748B" fillcolor="#E2E8F0" shape=oval style=filled]
+	start -> script
+	script -> check
+	check -> valid
+	valid -> fix [label=" no "]
+	fix -> check [constraint=false]
+	valid -> pick [label=" yes "]
+	pick -> ec [label=" free
+ experiment "]
+	pick -> train [label=" school
+ Genesis "]
+	pick -> place [label=" 3D world "]
+	ec -> shock
+	shock -> watch
+	watch -> done
+	train -> memwrite
+	memwrite -> exam
+	exam -> pass
+	pass -> train [label=" not yet:
+ another round "]
+	pass -> ecload [label=" yes "]
+	ecload -> compare
+	compare -> done
+}

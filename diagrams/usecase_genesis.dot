@@ -1,0 +1,77 @@
+digraph genesis_usecase {
+	bgcolor=white dpi=180 fontname=Arial fontsize=15 label="USE CASE DIAGRAM - GENESIS SANDBOX SYSTEM
+ " labelloc=t nodesep=0.45 pad=0.45 rankdir=LR ranksep=1.35 splines=polyline
+	node [fontname=Arial fontsize=10]
+	edge [arrowsize=0.75 color="#4A5568" fontname=Arial fontsize=8.5]
+	subgraph cluster_left_actors {
+		style=invis
+		node [fontsize=10 shape=plaintext]
+		user [label=<
+                <TABLE BORDER="0" CELLBORDER="0" CELLSPACING="2">
+                  <TR><TD><IMG SRC="icon_actor.png"/></TD></TR>
+                  <TR><TD><B>User (Experimenter)</B></TD></TR>
+                </TABLE>
+            >]
+	}
+	subgraph cluster_system {
+		color="#64748B" fillcolor="#F8FAFC" fontname="Arial Bold" fontsize=12 label="Genesis Sandbox System (CLI + EC Lab + Dashboard + Training)" labelloc=t margin=22 penwidth=1.5 style="rounded,filled"
+		node [color="#C59B27" fillcolor="#FFF8E7" height=0.65 shape=oval style=filled width=2.5]
+		uc1 [label="Write & register
+challenge/place scripts"]
+		uc2 [label="Train Genesis
+(--train-until-benchmark)"]
+		uc3 [label="Evaluate benchmark
+(frozen model)"]
+		uc4 [label="Open the EC lab
+& realtime dashboard"]
+		uc5 [label="Inflict disturbances
+(strike/bolt/fly/dunk)"]
+		uc6 [label="Control tempo,
+pause & resume"]
+		uc7 [label="Run place experiments
+(--place-run)"]
+		uc8 [label="Review impacts,
+welfare & logs"]
+		uc10 [label="Observe the environment
+(observe, 6 features)"]
+		uc11 [label="Adapt
+(update internal model)"]
+		uc12 [label="Experience EC
+disturbances"]
+		uc13 [label="Recover
+after trauma"]
+		uc14 [label="Save model
+to memory (training)"]
+		uc15 [label="Load trained model
+in the EC lab (read-only)"]
+	}
+	subgraph cluster_right_actors {
+		style=invis
+		node [fontsize=10 shape=plaintext]
+		genesis [label=<
+                <TABLE BORDER="0" CELLBORDER="0" CELLSPACING="2">
+                  <TR><TD><IMG SRC="icon_genesis.png"/></TD></TR>
+                  <TR><TD><B>Genesis</B></TD></TR>
+                  <TR><TD><FONT POINT-SIZE="8">&lt;&lt;digital organism&gt;&gt;</FONT></TD></TR>
+                </TABLE>
+            >]
+	}
+	user -> uc1 [arrowhead=none]
+	user -> uc2 [arrowhead=none]
+	user -> uc3 [arrowhead=none]
+	user -> uc4 [arrowhead=none]
+	user -> uc5 [arrowhead=none]
+	user -> uc6 [arrowhead=none]
+	user -> uc7 [arrowhead=none]
+	user -> uc8 [arrowhead=none]
+	genesis -> uc10 [arrowhead=none]
+	genesis -> uc11 [arrowhead=none]
+	genesis -> uc12 [arrowhead=none]
+	genesis -> uc13 [arrowhead=none]
+	uc5 -> uc12 [label=" <<include>> " style=dashed]
+	uc12 -> uc10 [label=" <<include>> " style=dashed]
+	uc11 -> uc10 [label=" <<include>> " style=dashed]
+	uc13 -> uc12 [label=" <<extend>> " constraint=false style=dashed]
+	uc2 -> uc14 [label=" <<include>> " style=dashed]
+	uc4 -> uc15 [label=" <<include>> " style=dashed]
+}

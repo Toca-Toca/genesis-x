@@ -1,0 +1,65 @@
+digraph genesis_dfd {
+	bgcolor=white dpi=160 fontname=Arial fontsize=16 label="DATA FLOW DIAGRAM (DFD) - GENESIS SANDBOX SYSTEM
+Hidden targets & rewards never flow into Genesis; the EC lab reads model memory without ever writing it
+ " labelloc=t nodesep=0.65 pad=0.5 rankdir=LR ranksep=1.6 splines=polyline
+	node [fontname=Arial fontsize=10 margin="0.16,0.12"]
+	edge [arrowsize=0.75 color="#526579" fontname=Arial fontsize=9]
+	subgraph cluster_entities {
+		style=invis
+		rank=same
+		node [color="#6e8fb7" fillcolor="#eaf1fb" shape=box style=filled]
+		user [label=User]
+		genesis [label="Genesis
+(digital organism)"]
+	}
+	subgraph cluster_processes {
+		style=invis
+		rank=same
+		node [color="#c9a855" fillcolor="#fff4d6" fixedsize=true height=1.75 shape=circle style=filled width=1.75]
+		p1 [label="P1: genesis
+CLI (__main__)"]
+		p2 [label="P2: Sandbox
+(challenge &
+place worlds)"]
+		p3 [label="P3: EC Lab +
+Dashboard"]
+		p4 [label="P4: Training &
+Benchmark"]
+	}
+	subgraph cluster_stores {
+		style=invis
+		rank=same
+		node [color="#729780" fillcolor="#edf6ef" height=0.55 shape=record style=filled width=2.8]
+		d1 [label="{D1: registered-challenges.json|Challenge/place registry}"]
+		d2 [label="{D2: adaptive-model-memory.json|Genesis's trained models}"]
+		d3 [label="{D3: log & loop output|.jsonl transcripts}"]
+		d4 [label="{D4: world checkpoints|Challenge & place state}"]
+	}
+	user -> p1 [label=" CLI commands / EC commands /
+ results & dashboard views " dir=both]
+	p1 -> d1 [label=" validate & register
+ scripts " dir=both]
+	p1 -> d3 [label=" write transcripts
+ (--log, --ec-log) "]
+	p1 -> p2 [label=" build worlds from
+ scripts/registry "]
+	p2 -> d4 [label=" save & load
+ checkpoints (atomic) " dir=both]
+	genesis -> p2 [label=" 6-feature observations /
+ internal model adaptation " dir=both]
+	p2 -> p1 [label=" reward & evaluator state
+ (evaluation only) " constraint=false]
+	p1 -> p3 [label=" import challenges,
+ optional model load "]
+	genesis -> p3 [label=" EC experiences /
+ observations without reward " dir=both]
+	p3 -> d2 [label=" READ ONLY
+ (read-only) " color="#2F855A" style=bold]
+	p1 -> p4 [label=" --train-until-benchmark /\n --benchmark "]
+	p4 -> d2 [label=" train & save model /\n load frozen model " dir=both]
+	p4 -> p2 [label=" run training &
+ exam scenarios "]
+	label="DATA FLOW DIAGRAM (DFD) - GENESIS SANDBOX SYSTEM
+Note: double arrows = two-way flow; P3 (EC Lab) deliberately has no write edge to D2 to preserve experiment isolation.
+ "
+}
